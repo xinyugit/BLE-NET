@@ -1,0 +1,20 @@
+[Unit]
+Description=W102D WiFi provisioning service (REST key + hotspot portal)
+After=NetworkManager.service
+Wants=NetworkManager.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/w102d-netd
+Restart=always
+RestartSec=3
+RuntimeDirectory=w102d
+RuntimeDirectoryMode=0755
+# 需要 root 权限访问 /dev/gpiochip1 并操作 NetworkManager
+User=root
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

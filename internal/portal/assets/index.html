@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>W102D 设备管理</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="head row-between">
+    <div class="head-main">
+      <div class="title">W102D 设备管理</div>
+      <div class="sub">蓝牙已常开，手机连接设备蓝牙后即可访问本页进行配网或查看状态</div>
+    </div>
+    <button class="btn btn-ghost btn-sm hidden" id="btnLogout">退出登录</button>
+  </div>
+
+  <div class="card hidden" id="loginCard">
+    <div class="card-title">身份验证</div>
+    <div class="tip">为避免他人通过蓝牙随意进入，请先输入设备管理密码。</div>
+    <div class="field mt12">
+      <label class="label">管理密码</label>
+      <input type="password" id="loginPwd" class="input" autocomplete="current-password" placeholder="请输入管理密码">
+    </div>
+    <div class="login-err" id="loginErr"></div>
+    <button class="btn btn-primary btn-block" id="btnLogin">进入管理页面</button>
+    <div class="tip">初始密码为 <b>11223344</b>，登录后可在「管理密码」中修改。<br>忘记密码时可用 SSH 登录设备后执行：<code>w102d-netd -reset-password</code></div>
+  </div>
+
+  <div id="main" class="hidden">
+    <div class="card">
+      <div class="card-title">设备信息</div>
+      <div id="devInfo" class="kv">
+        <div class="empty">读取中…</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row-between mb8">
+        <span class="card-title">网络接口</span>
+        <button class="btn btn-ghost btn-sm" id="btnRefresh">刷新</button>
+      </div>
+      <div id="ifaceList" class="iface-list">
+        <div class="empty">读取中…</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row-between mb8">
+        <span class="card-title">WiFi 配网</span>
+        <button class="btn btn-ghost btn-sm" id="btnScan">重新扫描</button>
+      </div>
+      <div class="row-between mb8">
+        <span class="label">当前连接</span>
+        <span class="value" id="curWifi">读取中…</span>
+      </div>
+      <div id="netList" class="net-list">
+        <div class="empty">正在扫描…</div>
+      </div>
+      <div class="field mt12">
+        <label class="label">WiFi 密码</label>
+        <input type="password" id="psk" class="input" autocomplete="off" placeholder="开放网络可留空">
+      </div>
+      <button class="btn btn-primary btn-block" id="btnSave">保存并连接</button>
+      <div class="tip">保存后设备直接连接所选 WiFi，无需重启。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">管理密码</div>
+      <div class="tip">修改本页登录密码，密码长度 6-64 位。</div>
+      <div class="field mt12">
+        <label class="label">当前密码</label>
+        <input type="password" id="oldPwd" class="input" autocomplete="current-password">
+      </div>
+      <div class="field">
+        <label class="label">新密码</label>
+        <input type="password" id="newPwd" class="input" autocomplete="new-password">
+      </div>
+      <div class="field">
+        <label class="label">确认新密码</label>
+        <input type="password" id="newPwd2" class="input" autocomplete="new-password">
+      </div>
+      <button class="btn btn-block" id="btnChangePwd">保存新密码</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">设备操作</div>
+      <div class="btn-row">
+        <button class="btn btn-warn" id="btnReboot">重启设备</button>
+        <button class="btn btn-danger" id="btnPowerOff">关闭设备</button>
+      </div>
+      <div class="tip">操作会中断当前所有连接，请确认后再执行。</div>
+    </div>
+
+    <div class="foot">蓝牙地址 192.168.88.1:5580 · 局域网可用 w102d.local:5580</div>
+  </div>
+</div>
+
+<div class="mask" id="mask">
+  <div class="mask-box">
+    <div class="mask-title" id="maskTitle"></div>
+    <div class="mask-text" id="maskText"></div>
+    <div class="mask-ip" id="maskIP"></div>
+    <div class="mask-hint" id="maskHint"></div>
+  </div>
+</div>
+
+<div class="dialog" id="dialog">
+  <div class="dialog-box">
+    <div class="dialog-title" id="dialogTitle">确认</div>
+    <div class="dialog-text" id="dialogText"></div>
+    <div class="dialog-actions">
+      <button class="btn btn-ghost" id="dialogCancel">取消</button>
+      <button class="btn btn-danger" id="dialogOk">确定</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="./app.js"></script>
+</body>
+</html>
